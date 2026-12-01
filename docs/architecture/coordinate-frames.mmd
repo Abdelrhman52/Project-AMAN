@@ -1,0 +1,22 @@
+flowchart TB
+    LRAW[Left Camera Optical Frame\nX right · Y down · Z forward]
+    RRAW[Right Camera Optical Frame\nX right · Y down · Z forward]
+    LRECT[Rectified Left Camera Frame\nQ-based 3-D reconstruction frame]
+    RRECT[Rectified Right Image Frame]
+    HEAD[Head Frame\nOPEN / TBD: axis convention and origin]
+    WORLD[World Frame\nOut of initial baseline / optional]
+    IMU[Optional IMU Frame\nDeferred / axes and transform TBD]
+
+    LRAW -->|calibrated R1 rectification| LRECT
+    RRAW -->|calibrated R2 rectification| RRECT
+    LRECT -->|T_left_optical_from_rectified_left\nR1ᵀ; calibration identity TBD| LRAW
+    LRAW -.->|T_head_from_left_optical\nOPEN until C-02 closure and calibration| HEAD
+    IMU -.->|T_head_from_imu TBD| HEAD
+    HEAD -.->|No transform in first implementation| WORLD
+
+    classDef confirmed fill:#dceefb,stroke:#1b5f91,color:#102b40
+    classDef open fill:#fff1d6,stroke:#a66b13,color:#503500,stroke-dasharray: 5 5
+    classDef optional fill:#eeeeee,stroke:#666,color:#333,stroke-dasharray: 3 3
+    class LRAW,RRAW,LRECT,RRECT confirmed
+    class HEAD open
+    class WORLD,IMU optional

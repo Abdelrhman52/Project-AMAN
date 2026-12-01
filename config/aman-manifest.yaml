@@ -1,0 +1,287 @@
+# Project AMAN configuration manifest — documentation baseline only.
+# All unknown values remain null. Do not treat provisional ranges or candidate hardware
+# as measured or frozen configuration.
+project:
+  name: "Project AMAN — Awareness Beyond Sight"
+  task_id: "W1-AE-01"
+  manifest_version: "0.1-draft"
+  architecture_baseline: "P0/0.3"
+  configuration_status: "DRAFT_FOR_ENGINEERING_REVIEW"
+  created_date: "2026-12-01"
+  owner: "Abdelrahman El-Tayeb"
+
+compute:
+  platform:
+    value: "Raspberry Pi 5"
+    status: "CONFIRMED_PROJECT_BASELINE"
+    source: "Technical Report ver2.1 §5.1; Blueprint ver1.3 §3.1"
+  ram_gb:
+    value: 8
+    status: "CONFIRMED_PROJECT_BASELINE"
+  board_revision:
+    value: null
+    status: "TBD"
+  accelerator:
+    value: "CPU-only inference; no external AI accelerator"
+    status: "CONFIRMED_PROJECT_BASELINE"
+
+cameras:
+  quantity:
+    value: 2
+    status: "CONFIRMED_PROJECT_BASELINE"
+  model:
+    value: "Raspberry Pi Camera Module 2"
+    status: "CONFIRMED_PROJECT_BASELINE"
+  sensor:
+    value: "Sony IMX219"
+    status: "CONFIRMED_PROJECT_BASELINE"
+  camera_ids:
+    left: null
+    right: null
+    status: "TBD_PHYSICAL_INVENTORY"
+  serial_numbers:
+    left: null
+    right: null
+    status: "TBD_PHYSICAL_INVENTORY"
+  lens_focus:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_C-01"
+    note: "Technical Report calls supplied units fixed-focus; Blueprint and Stereo Guide describe adjustable-focus units. Inspect both physical modules before freeze."
+  image_mode:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_OD-03"
+  resolution_px:
+    width: null
+    height: null
+    status: "TBD_EXPERIMENTAL_SELECTION"
+  frame_rate_fps:
+    value: null
+    status: "TBD_BENCHMARK"
+  pixel_format:
+    value: null
+    status: "TBD"
+  exposure_policy:
+    value: null
+    status: "TBD_EXPERIMENTAL"
+  analogue_gain_policy:
+    value: null
+    status: "TBD_EXPERIMENTAL"
+  csi_cable_identity:
+    value: null
+    status: "TBD_PHYSICAL_INVENTORY"
+
+stereo:
+  baseline_mm:
+    confirmed_value: null
+    provisional_test_interval_mm: [45, 50]
+    status: "EXPERIMENTAL_NOT_FROZEN"
+    note: "Measure between optical centres, not PCB edges. Validate near-field overlap, occlusion and depth error."
+  mount_revision:
+    value: null
+    status: "TBD_MECHANICAL_DRAWING"
+  synchronisation:
+    method: "Raspberry Pi software camera synchronisation with timestamp pairing"
+    status: "ENGINEERING_BASELINE_APPROACH_NOT_MEASURED"
+    server_camera_id: null
+    client_camera_id: null
+    sync_api_version: null
+  maximum_frame_skew_ns:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_OD-04"
+  measured_skew_distribution_ns:
+    value: null
+    status: "TBD_MEASUREMENT"
+  calibration_id:
+    value: null
+    status: "TBD"
+  left_intrinsic_calibration_id:
+    value: null
+    status: "TBD"
+  right_intrinsic_calibration_id:
+    value: null
+    status: "TBD"
+  stereo_extrinsic_calibration_id:
+    value: null
+    status: "TBD"
+  rectification_id:
+    value: null
+    status: "TBD"
+  reprojection_matrix_q_id:
+    value: null
+    status: "TBD"
+  matcher_config_id:
+    value: null
+    status: "TBD_EXPERIMENTAL_TUNING"
+  calibration_acceptance_limits:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_OD-24"
+
+software:
+  operating_system:
+    value: null
+    status: "TBD_INSTALLED_IMAGE"
+  kernel_version:
+    value: null
+    status: "TBD"
+  libcamera_version:
+    value: null
+    status: "TBD"
+  picamera2_version:
+    value: null
+    status: "TBD"
+  opencv_version:
+    value: null
+    status: "TBD"
+  application_revision:
+    value: null
+    status: "TBD_NOT_IMPLEMENTED"
+  runtime_mode:
+    value: "local_offline"
+    status: "CONFIRMED_PROJECT_CONSTRAINT"
+
+semantic_model:
+  detector_family:
+    value: "YOLO-family detector"
+    status: "CONFIRMED_SOFTWARE_FUNCTION"
+  inference_hardware:
+    value: "Raspberry Pi 5 CPU only"
+    status: "CONFIRMED_PROJECT_CONSTRAINT"
+  model_name:
+    value: null
+    status: "TBD"
+  model_version:
+    value: null
+    status: "TBD"
+  model_sha256:
+    value: null
+    status: "TBD"
+  runtime:
+    value: null
+    status: "TBD_BENCHMARK"
+  input_size_px:
+    width: null
+    height: null
+    status: "TBD_BENCHMARK"
+  approved_class_list:
+    value: null
+    status: "TBD_PROJECT_APPROVAL"
+  inference_cadence_fps:
+    value: null
+    status: "TBD_BENCHMARK"
+
+coordinates:
+  camera_optical_convention:
+    x: "right"
+    y: "down"
+    z: "forward"
+    handedness: "right_handed"
+    status: "CONFIRMED_CONVENTION"
+  depth_reconstruction_frame:
+    value: "rectified_left_camera"
+    status: "CONFIRMED_CONVENTION_FOR_Q_REPROJECTION"
+  head_frame:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_C-02_OD-07"
+  world_frame:
+    value: null
+    status: "OUT_OF_INITIAL_BASELINE"
+  imu_frame:
+    value: null
+    status: "DEFERRED_OPTIONAL"
+  transform_calibration_ids:
+    left_rectified_to_left_optical: null
+    left_optical_to_head: null
+    imu_to_head: null
+    status: "TBD"
+
+audio:
+  interface_type:
+    value: "USB audio adapter / DAC"
+    status: "ENGINEERING_CANDIDATE"
+  dac_model:
+    value: null
+    status: "TBD_SELECTION_AND_TEST"
+  output_backend:
+    value: null
+    status: "TBD"
+  transducer_type:
+    value: "Wired open-ear or bone-conduction candidate"
+    status: "ENGINEERING_RECOMMENDATION"
+  transducer_model:
+    value: null
+    status: "TBD_SELECTION_AND_TEST"
+  audio_config_id:
+    value: null
+    status: "TBD"
+  cue_grammar_revision:
+    value: null
+    status: "TBD_USER_TESTING"
+
+power_and_thermal:
+  bench_supply:
+    value: "Official Raspberry Pi 5 27 W USB-C supply recommended for bench setup"
+    status: "ENGINEERING_RECOMMENDATION"
+  portable_battery:
+    value: null
+    status: "TBD_AFTER_LOAD_MEASUREMENT"
+  regulator:
+    value: null
+    status: "TBD"
+  active_cooling:
+    value: "Raspberry Pi Active Cooler or equivalent airflow arrangement"
+    status: "ENGINEERING_RECOMMENDATION"
+  enclosure_revision:
+    value: null
+    status: "TBD"
+
+performance:
+  camera_capture_fps:
+    value: null
+    status: "TBD_MEASUREMENT"
+  stereo_processing_fps:
+    value: null
+    status: "TBD_MEASUREMENT"
+  end_to_end_latency_ms:
+    value: null
+    status: "TBD_MEASUREMENT"
+  event_age_limit_ms:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_OD-23"
+  event_expiry_ms:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_OD-23"
+  depth_accuracy_m:
+    value: null
+    status: "TBD_MEASUREMENT"
+  operating_range_m:
+    value: null
+    status: "TBD_MEASUREMENT"
+  cpu_utilisation_percent:
+    value: null
+    status: "TBD_MEASUREMENT"
+  ram_usage_mb:
+    value: null
+    status: "TBD_MEASUREMENT"
+  temperature_c:
+    value: null
+    status: "TBD_MEASUREMENT"
+  power_w:
+    value: null
+    status: "TBD_MEASUREMENT"
+  battery_runtime_h:
+    value: null
+    status: "TBD_MEASUREMENT"
+
+configuration_control:
+  schema_version_policy:
+    value: null
+    status: "OPEN_ENGINEERING_DECISION_C-05_OD-19"
+  serialization_format:
+    value: null
+    status: "TBD"
+  transport:
+    value: null
+    status: "TBD"
+  remote_repository:
+    value: null
+    status: "NOT_CONFIGURED_NO_PUSH_AUTHORISED"

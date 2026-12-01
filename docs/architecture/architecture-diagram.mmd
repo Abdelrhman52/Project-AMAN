@@ -1,0 +1,37 @@
+flowchart LR
+    subgraph CAP[Camera acquisition]
+        CL[Left IMX219] --> CWL[Camera Worker L]
+        CR[Right IMX219] --> CWR[Camera Worker R]
+        CWL --> CFL[CameraFrame L]
+        CWR --> CFR[CameraFrame R]
+    end
+
+    CFL --> PAIR[Timestamp pairing and skew validation]
+    CFR --> PAIR
+    PAIR -->|accepted StereoPair| RECT[Image conditioning and rectification]
+    RECT --> DISP[Geometric stereo: disparity and 3-D reprojection]
+    DISP --> VALID[Validity and uncertainty filtering]
+    VALID --> REGION[ObstacleRegion extraction]
+
+    CFL -. sampled left frames .-> YOLO[Asynchronous CPU-only YOLO]
+    YOLO --> DET[Detection]
+
+    REGION --> ASSOC[Geometric-semantic association]
+    DET --> ASSOC
+    ASSOC --> TRACK[Spatial representation and tracking]
+    TRACK --> EVENT[SpatialEvent generation]
+    EVENT --> AE[Aman Arbitration Engine]
+    AE -->|approved AudioCommand| AUDIO[Audio Renderer / sole Audio Worker]
+    AUDIO --> USER[Open-ear / bone-conduction output]
+
+    HEALTH[Health Supervisor] -. health and degraded status .-> AE
+    HEALTH -. liveness / fault telemetry .-> CAP
+    HEALTH -. thermal / load / battery .-> RECT
+    AUDIO -. device status .-> HEALTH
+
+    classDef geometric fill:#dceefb,stroke:#1b5f91,color:#102b40
+    classDef semantic fill:#f8e9d1,stroke:#98621d,color:#4b3210
+    classDef authority fill:#e5f2e8,stroke:#36734b,color:#183c25
+    class RECT,DISP,VALID,REGION geometric
+    class YOLO,DET semantic
+    class TRACK,EVENT,AE,AUDIO authority

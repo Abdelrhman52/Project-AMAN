@@ -1,0 +1,30 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Local runtime artefacts
+logs/*.log
+logs/*.jsonl
+*.tmp
+*.swp
+
+# Large / private binary data
+*.mp4
+*.mov
+*.avi
+*.h264
+*.yuv
+*.raw
+*.npy
+*.npz
+*.onnx
+*.pt
+*.pth
+*.tflite
+
+# Calibration outputs are added deliberately and reviewed before commit
+calibration/generated/
