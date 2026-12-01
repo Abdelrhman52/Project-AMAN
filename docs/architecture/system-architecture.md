@@ -5,12 +5,12 @@
 | Project | AMAN — Awareness Beyond Sight |
 | Task ID | W1-AE-01 |
 | Document ID | AMAN-ARCH-W1-AE-01 |
-| Version | 0.1-draft |
-| Status | Draft for Engineering Review |
+| Version | 0.2-draft |
+| Status | Draft for Engineering Review — D-02 package for W2 / M1 approval |
 | Baseline label | P0/0.3 — initial draft target, not approved |
 | Owner | Abdelrahman El-Tayeb |
 | Creation date | 2026-12-01 |
-| Revision history | 0.1-draft — initial architecture and interface-boundary draft |
+| Revision history | 0.2-draft — source-backed requirement traceability, team workstreams and plan alignment added |
 
 ## 1. Purpose and scope
 
@@ -60,7 +60,7 @@ The camera focus discrepancy is recorded in the Engineering Document Guide, Sect
 
 ## 3. Functional subsystem decomposition
 
-Subsystem labels below define logical responsibilities, not mandated process count. Human subsystem owners are TBD because the six-member role/ownership allocation was not included in the available files. The only confirmed human task owner is Abdelrahman El-Tayeb for W1-AE-01.
+Subsystem labels below define logical responsibilities, not mandated process count. Project-plan workstream leads are mapped in `docs/team/role-allocation-and-handoffs.md`. These assignments govern delivery work packages, not formal MRS/RTM requirement ownership; the RTM states that requirement owners are not named in the source documents. W1-AE-01 / P0.3 / D-02 is owned by AE — Abdelrahman El-Tayeb.
 
 | Subsystem | Primary responsibility | Inputs | Outputs / interface | Consumer | Scheduling / fault boundary |
 |---|---|---|---|---|---|
@@ -85,7 +85,7 @@ Subsystem labels below define logical responsibilities, not mandated process cou
 - The Audio Worker is the sole owner of the playback device.
 - The Health Supervisor owns system-health monitoring and reports degraded operation; it is not an obstacle-perception substitute.
 - Camera, stereo and YOLO workers do not play audio directly.
-- Human subsystem owners remain **TBD** until the actual role/ownership list is supplied.
+- The 12-week plan workstream leads are identified in Section 7; formal MRS/RTM requirement-owner fields remain **TBD** because the RTM does not name requirement owners.
 
 ## 4. Logical data flow
 
@@ -156,19 +156,22 @@ The table separates behaviours directly stated in the current engineering docume
 | Capture queue backlog | Drop old frames/pairs and retain latest valid input. | Source-supported: Technical Report §4.3, PDF p.7; Stereo Guide §4.5, PDF p.8. |
 | Health Supervisor failure | **TBD** — define independent watchdog / safe shutdown response and verify. | The available documents define monitoring duties, but do not completely specify supervisor self-failure handling. |
 
-## 7. Human ownership matrix
+## 7. Human ownership and workstream matrix
 
-| Work area | Logical subsystem owner | Named human owner | Evidence |
-|---|---|---|---|
-| W1-AE-01 architecture and interface draft | Systems Architecture | Abdelrahman El-Tayeb | Task prompt identifies him as task owner. |
-| Camera acquisition | Embedded / Camera subsystem | TBD | Six-member role allocation not supplied. |
-| Stereo geometry / calibration | Computer Vision / Stereo subsystem | TBD | Six-member role allocation not supplied. |
-| Semantic detector | AI / Semantic subsystem | TBD | Six-member role allocation not supplied. |
-| Fusion / tracking / spatial events | Spatial Representation subsystem | TBD | Six-member role allocation not supplied. |
-| Arbitration / audio | Arbitration and Audio/DSP subsystems | TBD | Six-member role allocation not supplied. |
-| Health / power / mechanical integration | Embedded / Systems / Hardware as allocated | TBD | Six-member role allocation not supplied. |
+The named contributors below are the **project-plan workstream/accountable package owners** from the 12-Week Execution Plan (pp.3–4, 9–10). They are not substituted into the formal MRS/RTM requirement-owner fields: RTM-001 states that those source fields are not specified and therefore remain `TBD`.
 
-The subsystem names are responsibility boundaries, not an allocation of people. Do not infer individual assignments from degree/discipline or team size.
+| Workstream / interface | Named project-plan owner(s) | Responsibility / hand-off |
+|---|---|---|
+| W1-AE-01 / P0.3 / D-02 | AE — Abdelrahman El-Tayeb | Owns system architecture, coordinate-frame note, interface contracts, configuration manifest and repository baseline. D-02 is due W2 and requires M1 review/approval. |
+| Camera acquisition, synchronisation and health supervisor | MK — Mohamed Saad Khalifa Abdel-Kareem | Owns dual camera acquisition, timestamps, frame pairing/synchronisation, bounded queues, supervisor and embedded runtime. Hands synchronised pairs to ZH (W4); publishes tagged builds/configuration to KO. |
+| Stereo geometry, calibration and spatial mapping | ZH — Zeyad Ahmed Hamed Sayed | Owns stereo calibration/rectification, StereoSGBM/depth estimation and 3-D spatial mapping. Receives synchronised pairs from MK (W4); hands depth map/validity mask to AE (W5), then Digital Twin records (W8). |
+| Semantic perception and object recognition | MT — Mariam Milad Taqi Nasif | Owns CPU-only YOLO, approved classes, asynchronous detections, confidence and temporal tracking. Hands detections/classes/confidence/track IDs to AE (W6/W8). |
+| Fusion, event generation and arbitration | AE — Abdelrahman El-Tayeb | Owns project fusion decisions, geometry-semantic association/event work package 3.3, Aman Arbitration Engine and AudioCommand policy. Hands AudioCommand stream to MK (W9). |
+| Audio rendering / DSP / TTS | MK — Mohamed Saad Khalifa Abdel-Kareem | Owns audio renderer, playback-device access, spatial audio/DSP and offline TTS integration; executes approved AudioCommand only. |
+| Mechanical / wearable / power / thermal | SM — Shahd Ayman Mustafa Abu El-Alaa | Owns rigid carrier, wearable enclosure, physical wiring/strain relief, power regulation and thermal management. Hands measured-baseline carrier drawing to ZH (W3), regulated 5 V rail/enclosure to MK (W8). |
+| Integration, verification and test | KO — Kholoud Abu El-Oyoun Kamal Sayed | Owns end-to-end integration, verification/validation V-01–V-18 and metrics. Receives tagged builds/configuration manifests from all workstreams from W6 onward; reports defects to the responsible subsystem owner. |
+
+**Ownership rule:** one accountable owner per plan work package; hand-offs are defined artefacts rather than shared package ownership. KO executes tests and reports defects; the relevant subsystem owner fixes them. Phase exit evidence is signed by the phase lead and milestone gates by the project lead (12-Week Execution Plan p.10).
 
 ## 8. Safety, privacy and intended-use constraints
 
@@ -183,15 +186,24 @@ Sources: Technical Report §2 and §20 (PDF pp.4, 22–23); Blueprint §12.3 (PD
 
 ## 9. Architecture status and required next evidence
 
-This is a first logical architecture draft. Before approval, the team must at minimum:
+This package is the W1 P0.3 / D-02 draft. The plan schedules W2 (7–13 Dec 2026) for architecture and verification-plan approval at M1, ending 13 Dec 2026. Before the gate, the team must:
 
-1. Supply MRS, RTM and RCR to confirm unique requirement statements, requirement-to-source traceability, conflict IDs and current verification status.
-2. Supply the 12-Week Execution Plan to verify the P0/0.3 task reference, Week 1 schedule and actual six-member roles.
-3. Inspect and identify both camera modules and focus mechanisms; record serials and final focus state.
-4. Decide the Head Frame convention and mechanical datum; then calibrate and verify the transform chain.
-5. Select image mode/resolution and measure camera skew under representative motion/workload.
-6. Establish calibration acceptance criteria from held-out targets and range-error evidence.
-7. Agree the canonical serialized contracts, transport, compatibility policy, data-age/expiry rules and calibrated confidence interpretation.
-8. Benchmark the complete concurrent Pi 5 workload and selected audio hardware.
+1. Review and formally approve the D-02 architecture package at M1.
+2. Confirm the `Ahmed` versus `Abdelrahman El-Tayeb` lead-name discrepancy and the `Zeyad` versus plan shorthand `Ziad` spelling variant; see `docs/team/team-roster.md`.
+3. Inspect both physical camera modules and resolve C-01 / OD-01 before creating a calibration record.
+4. Approve the Head Frame axes/mechanical datum under C-02 / OD-07 and verify the transform with known targets before freezing bearing/sector semantics.
+5. Review and approve the proposed C-05 / OD-19 consolidated contract schema.
+6. Select and measure image mode, camera skew and stereo baseline; keep numerical limits TBD until test evidence exists.
+7. Establish calibration acceptance limits from held-out target and range-error evidence under OD-24.
+8. Benchmark the complete concurrent Raspberry Pi 5 workload, including CPU-only YOLO and the audio path.
 
-No measured result or requirement verification is asserted by this document.
+No measured result, test pass or requirement verification is asserted by this document. The open decisions remain intentionally open pending evidence and authorised approval.
+
+## 10. Source and plan traceability
+
+- System-level intent and subsystem authority: Technical Report ver2.1 §§1–6, 9–14, 20–22 (PDF pp.3–18, 22–23).
+- Implementation path, worker layout, scheduling and minimum contract fields: Blueprint ver1.3 §§3, 8 (PDF pp.5–6, 20–21).
+- Stereo timing, calibration, validity, coordinate frames and obstacle tracking: Stereo Guide Rev 2.0 §§3.4–5, 7–11 and Appendices A–B (PDF pp.6–9, 11–15, 18–19).
+- Requirement IDs/classification/status: MRS-001 §§2, 10, 17–18 (PDF pp.7–13, 84–91, 124–133) and RTM-001 (index pp.3–10; selected detail records cited in `w1-ae-01-traceability.md`).
+- Audit conflicts and all 24 open decisions: RCR-001 §§3–6 (PDF pp.3–6).
+- W1/W2 schedule, P0.3, D-02 owner and team workstreams: 12-Week Execution Plan pp.2–4, 8–11.

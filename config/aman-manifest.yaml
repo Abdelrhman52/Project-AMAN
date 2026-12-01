@@ -4,11 +4,18 @@
 project:
   name: "Project AMAN — Awareness Beyond Sight"
   task_id: "W1-AE-01"
-  manifest_version: "0.1-draft"
+  manifest_version: "0.2-draft"
   architecture_baseline: "P0/0.3"
-  configuration_status: "DRAFT_FOR_ENGINEERING_REVIEW"
+  configuration_status: "DRAFT_FOR_ENGINEERING_REVIEW_D02_W2_M1_PENDING"
   created_date: "2026-12-01"
   owner: "Abdelrahman El-Tayeb"
+  task_package: "P0.3"
+  plan_deliverable: "D-02"
+  planned_due: "W2 — 2026-12-13"
+  approval_gate: "M1 — Level 1 architecture baseline"
+  source_requirements: ["AMAN-MRS-001 v1.0", "AMAN-RTM-001 v1.0", "AMAN-RCR-001 v1.0"]
+  team_roster: "docs/team/team-roster.md"
+  workstream_allocation: "docs/team/role-allocation-and-handoffs.md"
 
 compute:
   platform:
@@ -284,4 +291,5 @@ configuration_control:
     status: "TBD"
   remote_repository:
     value: null
-    status: "NOT_CONFIGURED_NO_PUSH_AUTHORISED"
+    status: "LOCAL_GIT_READY_REMOTE_REPOSITORY_NOT_AVAILABLE"
+    note: "No existing Project AMAN GitHub repository was discoverable through the connected GitHub account; the available connector has no create-repository action. Do not invent a remote URL."

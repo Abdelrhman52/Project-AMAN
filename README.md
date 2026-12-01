@@ -1,60 +1,64 @@
 # Project AMAN — W1-AE-01 Architecture Baseline
 
-**Project:** AMAN — Awareness Beyond Sight  
-**Task:** W1-AE-01 — System Architecture Baseline and Interface Contracts  
-**Baseline label:** P0/0.3 (initial draft target; not an approved baseline)  
-**Document version:** 0.1-draft  
-**Status:** Draft Artifacts Created — Pending Engineering Review  
-**Owner:** Abdelrahman El-Tayeb  
-**Created:** 2026-12-01
+**Task:** W1-AE-01 — System Architecture Baseline and Interface Contracts
+**Plan mapping:** P0.3 / D-02
+**Baseline label:** P0/0.3 (draft, not approved)
+**Repository version:** 0.2-draft
+**Status:** Source-complete documentation package for D-02 review; physical and approval evidence remains outstanding
+**D-02 owner:** Abdelrahman El-Tayeb (AE)
+**Planned due:** W2, 13 December 2026 (M1 gate)
 
-> **Safety boundary:** AMAN is an experimental supplementary awareness aid. It is not a certified mobility aid and must not be represented as a replacement for a white cane, guide dog, orientation-and-mobility training, or the user's judgement.
+> **Safety boundary:** AMAN is an experimental supplementary awareness aid. It is not a certified mobility aid and must not be represented as replacing a white cane, guide dog, orientation-and-mobility training, orientation-and-mobility assistance or the user's judgement.
 
-## Purpose
+## What this repository contains
 
-This repository contains the initial W1-AE-01 documentation baseline: subsystem boundaries, logical data flow, coordinate and unit conventions, seven draft message contracts, requirements cross-reference, open-decision register, and a configuration manifest. It is an engineering documentation baseline only. No perception, fusion, tracking, arbitration, audio-DSP, or runtime worker has been implemented here.
+This repository is the documentation/configuration package for P0 work package 0.3. It covers subsystem boundaries, independent geometric and semantic processing paths, coordinate frames, the seven draft interface contracts, all 173 MRS requirement IDs in a focused architecture-traceability index, all eight source conflicts and 24 open decisions, the team workstream allocation, plan alignment, and the configuration manifest.
+
+No production software, runtime worker, stereo algorithm, YOLO inference, fusion implementation, DSP pipeline or benchmark has been implemented here.
 
 ## Start here
 
-1. [`docs/architecture/system-architecture.md`](docs/architecture/system-architecture.md) — subsystem responsibilities, data flow, scheduling and fault behaviour.
-2. [`docs/architecture/coordinate-frames.md`](docs/architecture/coordinate-frames.md) — frame definitions, units, transform naming and unresolved Head Frame decision.
-3. [`docs/interfaces/interface-contracts.md`](docs/interfaces/interface-contracts.md) — seven draft contracts and specialist stereo structures.
-4. [`docs/requirements/w1-ae-01-traceability.md`](docs/requirements/w1-ae-01-traceability.md) — traceability and source-availability limitations.
-5. [`docs/requirements/source-inventory.md`](docs/requirements/source-inventory.md) — inspected source inventory and missing inputs.
-6. [`docs/decisions/open-decisions.md`](docs/decisions/open-decisions.md) — C-series conflicts and OD-series decisions.
-7. [`config/aman-manifest.yaml`](config/aman-manifest.yaml) — known baseline and null/TBD configuration values.
-8. [`docs/quality/acceptance-checklist.md`](docs/quality/acceptance-checklist.md) — acceptance criteria review.
-9. [`TASK_COMPLETION_REPORT.md`](TASK_COMPLETION_REPORT.md) — W1-AE-01 execution report.
+1. [`docs/plan/week-1-week-2-alignment.md`](docs/plan/week-1-week-2-alignment.md) — P0.3 / D-02 schedule, owner and M1 gate.
+2. [`docs/architecture/system-architecture.md`](docs/architecture/system-architecture.md) — architecture boundaries, flows, worker responsibilities and safety rules.
+3. [`docs/architecture/coordinate-frames.md`](docs/architecture/coordinate-frames.md) — camera/head/world frames and transform constraints; C-02 remains open.
+4. [`docs/interfaces/interface-contracts.md`](docs/interfaces/interface-contracts.md) — seven proposed message contracts and field reconciliation under C-05.
+5. [`docs/requirements/w1-ae-01-traceability.md`](docs/requirements/w1-ae-01-traceability.md) — task-critical requirements and RTM limitations.
+6. [`docs/requirements/w1-ae-01-mrs-traceability.csv`](docs/requirements/w1-ae-01-mrs-traceability.csv) — all 173 unique MRS requirement IDs, classifications, source codes and artifact mappings.
+7. [`docs/decisions/open-decisions.md`](docs/decisions/open-decisions.md) — C-01…C-08 and OD-01…OD-24; none silently closed.
+8. [`docs/team/team-roster.md`](docs/team/team-roster.md) — six members, full names and source-name reconciliation.
+9. [`docs/team/role-allocation-and-handoffs.md`](docs/team/role-allocation-and-handoffs.md) — subsystem leads, work packages and interface handoffs.
+10. [`config/aman-manifest.yaml`](config/aman-manifest.yaml) — configuration identity; every unknown value remains null/TBD.
+11. [`docs/quality/acceptance-checklist.md`](docs/quality/acceptance-checklist.md) and [`TASK_COMPLETION_REPORT.md`](TASK_COMPLETION_REPORT.md) — review and execution outcome.
 
-## Repository status and source limitation
+## Key engineering invariants
 
-The working environment contained four engineering PDFs:
+- The geometric obstacle channel must continue if YOLO is slow, unavailable or uncertain.
+- Invalid or missing depth is `UNKNOWN`, never free space.
+- Geometry and semantic confidence remain separate.
+- Only spatial representation publishes fused records/events.
+- Only the Aman Arbitration Engine promotes events to user-facing cues.
+- The audio worker is the sole owner of the playback device.
+- Every frame/pair/result/track/event/command carries explicit identity, time, coordinate frame, validity and provenance as applicable.
+- Queues are bounded; stale frames/events/commands are rejected or expired.
+- Unmeasured values, decision options and numeric thresholds remain TBD.
 
-- Project AMAN Engineering Document Guide and Reading Order, ver1.0 (5 pages).
-- Project AMAN Engineering Technical Project Report, ver2.1 (25 pages).
-- Project AMAN End-to-End Hardware and Software Engineering Blueprint, ver1.3 (28 pages).
-- Extracting Depth Information from Stereo Vision: Comprehensive Engineering Guide, Rev 2.0 (19 pages).
+## Source package
 
-The following inputs named in the task prompt were not present in the uploaded files: AMAN Master Requirements Specification (AMAN-MRS-001), AMAN Requirements Traceability Matrix (AMAN-RTM-001), AMAN Requirements Completeness Report (AMAN-RCR-001), and the Project AMAN 12-Week Execution Plan. Consequently, requirement-ID descriptions and C/OD decision metadata that appear only in the task prompt are marked **prompt-specified / pending source-document confirmation**. No MRS/RTM/RCR wording, owner, acceptance criterion or verification status has been fabricated.
+All task sources named in the execution prompt have been supplied and inspected for the relevant W1-AE-01 scope: the three engineering references plus the document guide, MRS-001, RTM-001, RCR-001 and the 12-Week Execution Plan. See [`docs/requirements/source-inventory.md`](docs/requirements/source-inventory.md) for versions, page counts, inspected sections and limitations.
 
-No pre-existing Project_AMAN repository was found in the working directory. This repository was created as a new local draft. No remote was configured and no remote push was attempted.
+## Review status — important
 
-## Controlled vocabulary
+This package is **not the Week 2 approved Level 1 architecture**. The plan says W1 is for drafting and W2 (7–13 Dec 2026) is for architecture/verification-plan approval at M1. All 173 MRS requirements remain Not Verified; writing a contract or diagram is not test evidence. All 8 C-conflicts and 24 OD decisions remain open until required evidence and project approval are recorded.
 
-| Label | Meaning |
-|---|---|
-| Confirmed Project Baseline | Explicitly stated in the current engineering baseline, subject to any recorded conflict. |
-| Engineering Recommendation | Proposed implementation approach requiring review and/or validation. |
-| Experimental | Candidate value or method requiring measurement. |
-| TBD | Not specified or not measured in the available evidence. |
-| Open Engineering Decision | Conflicting or unresolved choice requiring an authorised project decision. |
+## Local Git status and GitHub publishing
 
-## Versioning and review
+The local repository is initialised on branch `main` with a clean working tree at the latest committed revision. No remote URL is configured because no existing Project AMAN repository was exposed by the connected GitHub account and the available GitHub connector does not provide a create-repository operation. No push is claimed or attempted. After a private GitHub repository is created and its exact URL is known, set `origin` to that URL and push `main`; do not publish the team roster to a public repository without the team's approval.
 
-- Document version: `0.1-draft`.
-- Contract version: `0.1-draft`.
-- Configuration manifest version: `0.1-draft`.
-- This is a Week 1 initial draft, not a Week 2 approved architecture.
-- Review and update decision status only when the missing source documents, physical inspection records, calibration evidence, or formal team decisions are available.
+Example commands after an empty destination repository exists:
 
-See [`docs/control/revision-record.md`](docs/control/revision-record.md) for the local revision record and commit reference.
+```bash
+git remote add origin https://github.com/<owner>/<repository>.git
+git push -u origin main
+```
+
+See [`docs/release/github-publishing.md`](docs/release/github-publishing.md).

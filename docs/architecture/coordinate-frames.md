@@ -5,11 +5,11 @@
 | Project | AMAN — Awareness Beyond Sight |
 | Task ID | W1-AE-01 |
 | Document ID | AMAN-FRAME-W1-AE-01 |
-| Version | 0.1-draft |
+| Version | 0.2-draft |
 | Status | Draft for Engineering Review |
 | Owner | Abdelrahman El-Tayeb |
 | Creation date | 2026-12-01 |
-| Revision history | 0.1-draft — initial frame and unit convention; Head Frame remains open |
+| Revision history | 0.2-draft — source MRS/RTM and team workstreams integrated; Head Frame remains open under C-02 / OD-07 |
 
 ## 1. Purpose and governing rule
 
@@ -70,7 +70,7 @@ The full proposed chain is therefore:
 
 The matrix product is a **naming/composition convention for the draft**, not a claim that any matrix has been calibrated or approved. Store each transform's source frame, target frame, direction, units, calibration revision and validity interval.
 
-## 5. Head Frame — OPEN / TBD (C-02 / AMAN-SPA-011)
+## 5. Head Frame — OPEN / TBD (C-02 / OD-07 / AMAN-SPA-011)
 
 The available source set contains two incompatible head-centred conventions:
 
@@ -160,7 +160,14 @@ No transform may be inferred from a variable name with ambiguous direction.
 
 See [`coordinate-frames.mmd`](coordinate-frames.mmd). Solid edges show source-supported geometry relationships; dashed edges are unresolved/provisional and must not be interpreted as calibrated transforms.
 
-## 12. Source references
+## 12. Team workstream and review responsibility
+
+- **AE — Abdelrahman El-Tayeb:** architecture interface owner for this D-02 document; coordinates the canonical frame decision.
+- **SM — Shahd Ayman Mustafa Abu El-Alaa:** supplies the mechanical/head-carrier drawing datum and physical orientation evidence.
+- **ZH — Zeyad Ahmed Hamed Sayed:** supplies camera-to-head transform and stereo-frame validation evidence once the mechanical frame is approved.
+- Formal MRS/RTM requirement owner for AMAN-SPA-011 remains TBD in the supplied RTM; workstream roles do not change that field.
+
+## 13. Source references
 
 - Engineering Technical Project Report ver2.1: §6.1–6.7 (PDF pp.8–10), Appendix A and B (PDF p.24).
 - End-to-End Hardware and Software Engineering Blueprint ver1.3: §4.4 (PDF p.10), §7.6 and Figure 7.1 (PDF p.16), §7.10 (PDF p.18).

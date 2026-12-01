@@ -1,18 +1,18 @@
-# W1-AE-01 Acceptance Review
+# W1-AE-01 Acceptance Review — Revision 0.2-draft
 
-| Criterion | Result | Evidence | Outstanding issue |
+| Criterion | Result | Evidence | Qualification / remaining action |
 |---|---|---|---|
-| AC-01 — Architecture boundaries | YES | `docs/architecture/system-architecture.md` | None for the requested logical decomposition. |
-| AC-02 — Explicit interfaces | YES | `docs/interfaces/interface-contracts.md` | Contracts are proposed draft interfaces, not formally approved. |
-| AC-03 — Coordinate conventions | YES (with OPEN/TBD items) | `docs/architecture/coordinate-frames.md`; `docs/architecture/coordinate-frames.mmd` | Head-frame convention and angular sign convention require approval; see C-02/OD-07. |
-| AC-04 — Seven data contracts | YES | `docs/interfaces/interface-contracts.md` | C-05 schema consolidation remains draft / proposed. |
-| AC-05 — Time and validity | YES (thresholds TBD) | `docs/interfaces/interface-contracts.md` | Numeric skew, staleness and expiry thresholds require measurement and approval. |
-| AC-06 — Configuration integrity | YES | `config/aman-manifest.yaml` | Image mode, calibration, detector model/hash and performance thresholds remain null/TBD. |
-| AC-07 — Decision transparency | YES (provisional source set) | `docs/decisions/open-decisions.md` | MRS/RCR source audit is unavailable; re-check decision IDs and alternatives when supplied. |
-| AC-08 — Repository | YES | Repository root, `.gitignore`, `GIT_COMMIT.txt`, local Git history | No remote configured and no push performed. |
-| AC-09 — Source traceability | NO — PARTIAL | `docs/requirements/w1-ae-01-traceability.md`; `docs/requirements/source-inventory.md` | Unique requirement identifiers were listed in the task prompt, but MRS and RTM were not uploaded. Requirements text, dependencies, ownership, verification method and acceptance criteria cannot be authenticated. |
-| AC-10 — Draft status | YES | Document-control headers and repository README | Clearly marked 0.1-draft / Draft for Engineering Review; not Week 2 approved architecture. |
+| AC-01 — Architecture boundaries | YES | `docs/architecture/system-architecture.md`; `architecture-diagram.mmd` | All requested boundaries are shown; logical worker count is not a mandated runtime process count. |
+| AC-02 — Explicit interfaces | YES | `docs/interfaces/interface-contracts.md`; `docs/team/role-allocation-and-handoffs.md` | Producers, consumers, sole authorities and project workstream leads are documented; formal MRS/RTM requirement owners remain TBD; project-plan workstream owners are named in the team matrix. |
+| AC-03 — Coordinate conventions | YES (with OPEN decision) | `docs/architecture/coordinate-frames.md`; `coordinate-frames.mmd` | Camera optical frame and units are explicit. Head Frame axes/signs remain OPEN under C-02/OD-07; no unsupported frame is frozen. |
+| AC-04 — Seven message contracts | YES (proposed schema) | `docs/interfaces/interface-contracts.md` | All seven messages included. Canonical schema is still proposed under C-05/OD-19 and awaits team approval. |
+| AC-05 — Time and validity | YES (numeric thresholds TBD) | `interface-contracts.md`; `coordinate-frames.md` | Timestamp semantics, frame IDs, validity, provenance, age and expiry are represented; skew, TTL and confidence thresholds remain TBD. |
+| AC-06 — Configuration integrity | YES | `config/aman-manifest.yaml` | Unknown camera mode, calibration, model/hash, transforms, numeric targets, audio and power values remain null/TBD. |
+| AC-07 — Decision transparency | YES | `docs/decisions/open-decisions.md` | All C-01…C-08 and OD-01…OD-24 recorded; none silently closed. |
+| AC-08 — Repository/version control | YES | Repository tree, `.gitignore`, `docs/control/revision-record.md`, Git log | Local Git repository and exports exist. No GitHub remote is configured because no destination repo was available. |
+| AC-09 — Source traceability | YES (source-index level) | `docs/requirements/w1-ae-01-traceability.md`; `w1-ae-01-mrs-traceability.csv` | All 173 unique MRS IDs mapped to architecture areas/artifacts. Detailed verification status and criteria remain as stated in RTM; no requirement is marked verified. |
+| AC-10 — Draft status | YES | README and document-control headers | Version 0.2-draft; W1 drafting only. W2 D-02 approval/M1 gate is pending. |
 
 ## Review disposition
 
-The architecture and documentation skeleton are created as an initial Week 1 engineering draft. The result is **not fully accepted as a traceable baseline** until AMAN-MRS-001, AMAN-RTM-001, AMAN-RCR-001 and the 12-Week Execution Plan have been supplied and reconciled. No requirement is marked Verified by this documentation exercise.
+**Ready for engineering review as the W1 P0.3 / D-02 draft package. Not approved as the Level 1 baseline.** The execution plan sets W2 (7–13 Dec 2026) for architecture approval at M1. All hardware measurements, tests and open engineering decisions remain subject to their planned evidence and sign-off.

@@ -1,6 +1,10 @@
-Initial documentation commit: b1991ea529108e1ac64c386a9b0a78dc496502b7
-This revision record is included in the final local commit.
-Resolve the final HEAD with: git rev-parse HEAD
-Branch: main
+Project AMAN — W1-AE-01 local Git revision record
+
+Imported baseline history includes the initial documentation commit:
+b1991ea529108e1ac64c386a9b0a78dc496502b7
+
+The source-complete v0.2-draft revision is committed on branch main.
+Resolve the exact current revision with: git rev-parse HEAD
+
 Remote: none configured
-Push: not performed
+Push: not performed; a destination GitHub repository URL is not available.

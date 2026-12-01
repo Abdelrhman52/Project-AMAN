@@ -5,11 +5,11 @@
 | Project | AMAN — Awareness Beyond Sight |
 | Task ID | W1-AE-01 |
 | Document ID | AMAN-IF-W1-AE-01 |
-| Contract version | 0.1-draft |
+| Contract version | 0.2-draft |
 | Status | Proposed contracts — Draft for Engineering Review |
 | Owner | Abdelrahman El-Tayeb |
 | Creation date | 2026-12-01 |
-| Revision history | 0.1-draft — canonical draft names and seven required messages |
+| Revision history | 0.2-draft — MRS/RTM alignment and accountable project workstreams added; schema remains proposed under C-05 / OD-19 |
 
 ## 1. Contract rules
 
@@ -17,7 +17,7 @@ This document proposes a common vocabulary for the minimum subsystem messages. I
 
 ### Mandatory cross-message conventions
 
-- `contract_version`: string; draft value `0.1-draft`.
+- `contract_version`: string; draft value `0.2-draft`.
 - `timestamp_monotonic_ns`: signed 64-bit integer in nanoseconds, in the system monotonic clock domain. Its source event and semantics must be stated for every message.
 - `sensor_timestamp_ns`: original Picamera2 `SensorTimestamp` value, preserved without relabelling as exposure-start time.
 - `age_ms`: derived age from monotonic time, not a wall-clock timestamp.
@@ -45,31 +45,31 @@ This document proposes a common vocabulary for the minimum subsystem messages. I
 | `frame_id`, `source_frame_id`, `frame_pair_id` | Keep distinct typed IDs | A single camera frame, the source image for a detection, and a stereo pair are not interchangeable. |
 | `confidence` used generically | `geometry_confidence`, `semantic_confidence`, `temporal_persistence` | Keep confidence dimensions separate; do not imply calibrated probability unless validated. |
 
-This is a proposal only. The MRS/RTM/RCR files are absent, so the exact C-05 source-field inventory and approved schema cannot yet be confirmed.
+This is a proposal only. The MRS-001, RTM-001 and RCR-001 are now part of the source package and identify C-05 as an existing conflict affecting AMAN-SW-003, AMAN-SPA-003 and AMAN-ARB-012. The source schemas and field sets have been compared and mapped below; the canonical schema is still not approved and remains OPEN under OD-19.
 
 ## 2. Producer/consumer and human ownership overview
 
-| Message | Producer subsystem | Consumer subsystem(s) | Human owner |
+| Message | Producer subsystem | Consumer subsystem(s) | Project-plan workstream owner(s) (not formal RTM owner) |
 |---|---|---|---|
-| `CameraFrame` | Camera Acquisition Worker (one producer per camera) | Pair Synchronisation; sampled left frames also Semantic YOLO | TBD |
-| `StereoPair` | Stereo Pair Synchronisation | Image Conditioning / Rectification and Stereo Worker | TBD |
-| `DepthResult` | Geometric Stereo Processing | Obstacle Region Extraction; may support association | TBD |
-| `Detection` | Semantic YOLO Worker | Geometric-Semantic Association / Fusion | TBD |
-| `Track` | Spatial Representation / Tracking | Spatial Event Generation | TBD |
-| `SpatialEvent` | Spatial Event Generation within Spatial Representation | Aman Arbitration Engine | TBD |
-| `AudioCommand` | Aman Arbitration Engine | Audio Renderer / Audio Worker | TBD |
+| `CameraFrame` | Camera Acquisition Worker (one producer per camera) | Pair Synchronisation; sampled left frames also Semantic YOLO | MK — Mohamed (camera acquisition); MT consumes sampled frames for semantic inference. Formal RTM owner TBD. |
+| `StereoPair` | Stereo Pair Synchronisation | Image Conditioning / Rectification and Stereo Worker | MK — Mohamed (pairing); ZH — Zeyad (stereo processing). Formal RTM owner TBD. |
+| `DepthResult` | Geometric Stereo Processing | Obstacle Region Extraction; spatial mapping / compatible association | ZH — Zeyad (stereo geometry and spatial mapping). Formal RTM owner TBD. |
+| `Detection` | Semantic YOLO Worker | Geometric-Semantic Association / Fusion | MT — Mariam (CPU YOLO and object recognition). Formal RTM owner TBD. |
+| `Track` | Spatial Representation / Tracking | Spatial Event Generation | AE — Abdelrahman (fusion decisions); ZH — Zeyad (geometric spatial map); MT — Mariam (semantic/temporal tracker input). Formal RTM owner TBD. |
+| `SpatialEvent` | Spatial Event Generation within Spatial Representation | Aman Arbitration Engine | AE — Abdelrahman (fusion/event workstream and D-02 lead). Formal RTM owner TBD. |
+| `AudioCommand` | Aman Arbitration Engine | Audio Renderer / Audio Worker | AE — Abdelrahman (command producer); MK — Mohamed (Audio/DSP renderer and sole playback-device owner). Formal RTM owner TBD. |
 
-The subsystem roles are defined by the architecture. Individual human owners cannot be assigned because the six-person role allocation is unavailable. Abdelrahman El-Tayeb is confirmed only as the W1-AE-01 task owner.
+The project-plan workstream leads are now available and are recorded in the table below. These are accountable contributors for project work packages, not formal MRS/RTM requirement owners. The illustrative JSON blocks below are schema-shape examples only: placeholder IDs are not hardware identities, and `null` measurement/timestamp fields mean “not measured / TBD”; such an incomplete example is not a valid live runtime message until required values are populated. RTM-001 explicitly leaves the formal requirement-owner field TBD because the underlying engineering sources name no requirement owners.
 
 ## 3. Interface A — CameraFrame
 
 **Purpose:** Carry one captured image frame and the metadata needed for identity, synchronization, calibration context and later processing.
 
-**Producer:** Left or right Camera Acquisition Worker.  **Consumers:** Pair Synchronisation; Semantic YOLO receives sampled left frames.  **Human owner:** TBD.
+**Producer:** Left or right Camera Acquisition Worker.  **Consumers:** Pair Synchronisation; Semantic YOLO receives sampled left frames.  **Project-plan workstream lead:** MK — Mohamed (camera acquisition); MT — Mariam consumes sampled left frames for YOLO. **Formal RTM requirement owner:** TBD.
 
 | Field | Type | Required? | Unit / frame / semantics |
 |---|---|---:|---|
-| `contract_version` | string | Yes | `0.1-draft` |
+| `contract_version` | string | Yes | `0.2-draft` |
 | `frame_id` | string | Yes | Unique frame identity within the running session; exact ID format TBD. |
 | `camera_id` | string/enum | Yes | Identifies physical left/right camera after inventory; camera serial identity TBD. |
 | `sequence_id` | uint64 | Yes | Per-camera sequence number. |
@@ -95,7 +95,7 @@ The subsystem roles are defined by the architecture. Individual human owners can
 
 ```json
 {
-  "contract_version": "0.1-draft",
+  "contract_version": "0.2-draft",
   "frame_id": "EXAMPLE_ONLY_FRAME_ID",
   "camera_id": "TBD_CAMERA_ID",
   "sequence_id": null,
@@ -120,11 +120,11 @@ The subsystem roles are defined by the architecture. Individual human owners can
 
 **Purpose:** Represent a left/right frame association and an explicit accept/reject decision before stereo processing.
 
-**Producer:** Stereo Pair Synchronisation. **Consumer:** Image Conditioning / Rectification and Geometric Stereo. **Human owner:** TBD.
+**Producer:** Stereo Pair Synchronisation. **Consumer:** Image Conditioning / Rectification and Geometric Stereo. **Project-plan producer lead:** MK — Mohamed; **stereo consumer lead:** ZH — Zeyad. **Formal RTM requirement owner:** TBD.
 
 | Field | Type | Required? | Unit / frame / semantics |
 |---|---|---:|---|
-| `contract_version` | string | Yes | `0.1-draft` |
+| `contract_version` | string | Yes | `0.2-draft` |
 | `pair_id` | string | Yes | Unique stereo pair identity; format TBD. |
 | `left_frame_id`, `right_frame_id` | string | Yes | Must resolve to the exact `CameraFrame` records. |
 | `left_timestamp_monotonic_ns`, `right_timestamp_monotonic_ns` | int64 | Yes | ns; retain both source timestamps. |
@@ -139,15 +139,34 @@ The subsystem roles are defined by the architecture. Individual human owners can
 
 **Age/expiry:** An accepted pair is processed promptly. Use bounded latest-valid-pair queues; old queued pairs must be dropped. No unbounded FIFO backlog.
 
+### Illustrative payload (no measured values)
+
+```json
+{
+  "contract_version": "0.2-draft",
+  "pair_id": "EXAMPLE_ONLY_PAIR_ID",
+  "left_frame_id": "EXAMPLE_ONLY_LEFT_FRAME_ID",
+  "right_frame_id": "EXAMPLE_ONLY_RIGHT_FRAME_ID",
+  "left_timestamp_monotonic_ns": null,
+  "right_timestamp_monotonic_ns": null,
+  "measured_skew_ns": null,
+  "sync_state": "UNKNOWN",
+  "accepted": false,
+  "rejection_reason": "EXAMPLE_ONLY_NOT_SYNCHRONISED",
+  "capture_config_id": null,
+  "pair_reference_timestamp_monotonic_ns": null
+}
+```
+
 ## 5. Interface C — DepthResult
 
 **Purpose:** Carry stereo geometry output with explicit calibration, matcher, coordinate-frame, validity, confidence and provenance.
 
-**Producer:** Geometric Stereo Processing. **Consumer:** Obstacle Region Extraction and compatible association logic. **Human owner:** TBD.
+**Producer:** Geometric Stereo Processing. **Consumer:** Obstacle Region Extraction and compatible association logic. **Project-plan workstream lead:** ZH — Zeyad. **Formal RTM requirement owner:** TBD.
 
 | Field | Type | Required? | Unit / frame / semantics |
 |---|---|---:|---|
-| `contract_version` | string | Yes | `0.1-draft` |
+| `contract_version` | string | Yes | `0.2-draft` |
 | `depth_result_id` | string | Yes | Unique result identity; format TBD. |
 | `frame_pair_id` | string | Yes | Source accepted `StereoPair`. |
 | `timestamp_monotonic_ns` | int64 | Yes | ns; source observation/pair timestamp semantics retained. |
@@ -168,15 +187,38 @@ The subsystem roles are defined by the architecture. Individual human owners can
 
 **Age/expiry:** Associate result time with source pair time, not only processing completion. Drop results too old for downstream fusion; numeric age threshold TBD.
 
+### Illustrative payload (no measured values)
+
+```json
+{
+  "contract_version": "0.2-draft",
+  "depth_result_id": "EXAMPLE_ONLY_DEPTH_RESULT_ID",
+  "frame_pair_id": "EXAMPLE_ONLY_PAIR_ID",
+  "timestamp_monotonic_ns": null,
+  "calibration_id": null,
+  "matcher_config_id": null,
+  "coordinate_frame": "rectified_left_camera",
+  "disparity_px_ref": null,
+  "xyz_m_ref": null,
+  "validity_mask_ref": "EXAMPLE_ONLY_VALIDITY_MASK_REF",
+  "geometry_confidence": null,
+  "valid_depth_ratio": null,
+  "provenance": [],
+  "processing_duration_ms": null,
+  "validity_state": "UNKNOWN",
+  "invalid_reason": "EXAMPLE_ONLY_NOT_MEASURED"
+}
+```
+
 ## 6. Interface D — Detection
 
 **Purpose:** Carry image-space semantic class evidence from a sampled frame. It is not a metric 3-D localisation result.
 
-**Producer:** Asynchronous CPU-only YOLO Worker. **Consumer:** Geometric-Semantic Association / Fusion. **Human owner:** TBD.
+**Producer:** Asynchronous CPU-only YOLO Worker. **Consumer:** Geometric-Semantic Association / Fusion. **Project-plan workstream lead:** MT — Mariam. **Formal RTM requirement owner:** TBD.
 
 | Field | Type | Required? | Unit / frame / semantics |
 |---|---|---:|---|
-| `contract_version` | string | Yes | `0.1-draft` |
+| `contract_version` | string | Yes | `0.2-draft` |
 | `detection_id` | string | Yes | Unique detector output identity; format TBD. |
 | `source_frame_id` | string | Yes | Exact `CameraFrame` used by the detector. |
 | `timestamp_monotonic_ns` | int64 | Yes | ns; copied from source frame timestamp with semantics preserved. |
@@ -193,15 +235,34 @@ The subsystem roles are defined by the architecture. Individual human owners can
 
 **Age/expiry:** Run at sampled cadence. Drop late results whose source frame is stale or whose geometric counterpart is no longer available. YOLO worker stall must not block geometric output.
 
+### Illustrative payload (no measured values)
+
+```json
+{
+  "contract_version": "0.2-draft",
+  "detection_id": "EXAMPLE_ONLY_DETECTION_ID",
+  "source_frame_id": "EXAMPLE_ONLY_FRAME_ID",
+  "timestamp_monotonic_ns": null,
+  "class_id": "TBD_CLASS_ID",
+  "class_name": "unknown",
+  "semantic_confidence": null,
+  "bbox_xyxy_px": [null, null, null, null],
+  "bbox_coordinate_frame": "TBD_IMAGE_FRAME",
+  "model_id": null,
+  "model_config_id": null,
+  "inference_duration_ms": null
+}
+```
+
 ## 7. Interface E — Track
 
 **Purpose:** Represent a temporary tracked obstacle/object with independent geometry, semantic and temporal evidence.
 
-**Producer:** Spatial Representation / Tracking. **Consumer:** Spatial Event Generation. **Human owner:** TBD.
+**Producer:** Spatial Representation / Tracking. **Consumer:** Spatial Event Generation. **Project-plan workstream contributors:** AE — Abdelrahman (fusion decisions), ZH — Zeyad (geometric map), MT — Mariam (semantic/temporal tracking). **Formal RTM requirement owner:** TBD.
 
 | Field | Type | Required? | Unit / frame / semantics |
 |---|---|---:|---|
-| `contract_version` | string | Yes | `0.1-draft` |
+| `contract_version` | string | Yes | `0.2-draft` |
 | `track_id` | string/int | Yes | Stable short-lived track identifier; format TBD. |
 | `timestamp_monotonic_ns` | int64 | Yes | ns; timestamp of supporting observation/update, with semantics. |
 | `last_seen_timestamp_monotonic_ns` | int64 | Yes | ns; last directly supporting observation. |
@@ -226,15 +287,43 @@ The subsystem roles are defined by the architecture. Individual human owners can
 
 **Age/expiry:** Track confirmation/deletion rules and maximum track age are TBD; tracks must not persist indefinitely without supporting evidence.
 
+### Illustrative payload (no measured values)
+
+```json
+{
+  "contract_version": "0.2-draft",
+  "track_id": "EXAMPLE_ONLY_TRACK_ID",
+  "timestamp_monotonic_ns": null,
+  "last_seen_timestamp_monotonic_ns": null,
+  "position_xyz_m": null,
+  "coordinate_frame": null,
+  "range_m": null,
+  "nearest_range_m": null,
+  "bearing_rad": null,
+  "sector": "UNKNOWN",
+  "extent_bounds_m": null,
+  "class_label": "unknown",
+  "class_distribution": null,
+  "geometry_confidence": null,
+  "semantic_confidence": null,
+  "temporal_persistence": null,
+  "motion_state": "UNKNOWN",
+  "motion_valid": false,
+  "age_ms": null,
+  "source_flags": [],
+  "validity_state": "UNKNOWN"
+}
+```
+
 ## 8. Interface F — SpatialEvent
 
 **Purpose:** Publish a time-limited candidate statement about a relevant spatial object/condition for arbitration. It is not an audio command.
 
-**Producer:** Spatial Event Generation within Spatial Representation. **Consumer:** Aman Arbitration Engine only for user-facing promotion. **Human owner:** TBD.
+**Producer:** Spatial Event Generation within Spatial Representation. **Consumer:** Aman Arbitration Engine only for user-facing promotion. **Project-plan workstream lead:** AE — Abdelrahman. **Formal RTM requirement owner:** TBD.
 
 | Field | Type | Required? | Unit / frame / semantics |
 |---|---|---:|---|
-| `contract_version` | string | Yes | `0.1-draft` |
+| `contract_version` | string | Yes | `0.2-draft` |
 | `event_id` | string | Yes | Unique event identity. |
 | `track_id` | string/null | Optional | Related track; null for non-track status/context events where allowed. |
 | `event_type` | enum/string | Yes | Candidate event class; controlled vocabulary TBD. |
@@ -261,15 +350,44 @@ The subsystem roles are defined by the architecture. Individual human owners can
 
 **Age/expiry:** Every event has age and an expiry deadline or explicit `TBD`/null state. Numeric TTLs and confidence thresholds remain open under OD-23.
 
+### Illustrative payload (no measured values)
+
+```json
+{
+  "contract_version": "0.2-draft",
+  "event_id": "EXAMPLE_ONLY_EVENT_ID",
+  "track_id": null,
+  "event_type": "TBD_EVENT_TYPE",
+  "timestamp_monotonic_ns": null,
+  "coordinate_frame": null,
+  "sector": "UNKNOWN",
+  "bearing_rad": null,
+  "nearest_range_m": null,
+  "range_band": null,
+  "extent_bounds_m": null,
+  "semantic_label": "unknown",
+  "geometry_confidence": null,
+  "semantic_confidence": null,
+  "temporal_persistence": null,
+  "motion_state": "UNKNOWN",
+  "validity_state": "UNKNOWN",
+  "provenance": [],
+  "age_ms": null,
+  "expiry_time_monotonic_ns": null,
+  "priority_hint": null,
+  "event_state": "CANDIDATE"
+}
+```
+
 ## 9. Interface G — AudioCommand
 
 **Purpose:** Carry an approved cue instruction from the Arbitration Engine to the Audio Renderer.
 
-**Producer:** Aman Arbitration Engine. **Consumer:** Audio Renderer / sole Audio Worker. **Human owner:** TBD.
+**Producer:** Aman Arbitration Engine. **Consumer:** Audio Renderer / sole Audio Worker. **Project-plan producer lead:** AE — Abdelrahman; **renderer/device lead:** MK — Mohamed. **Formal RTM requirement owner:** TBD.
 
 | Field | Type | Required? | Unit / frame / semantics |
 |---|---|---:|---|
-| `contract_version` | string | Yes | `0.1-draft` |
+| `contract_version` | string | Yes | `0.2-draft` |
 | `command_id` | string | Yes | Unique command identity. |
 | `event_id` | string/null | Optional | Candidate event that motivated the command. |
 | `issued_timestamp_monotonic_ns` | int64 | Yes | ns; Arbitration Engine command-issue time. |
@@ -285,6 +403,25 @@ The subsystem roles are defined by the architecture. Individual human owners can
 **Execution boundary:** Audio Renderer executes approved cue parameters. It must not recalculate distance, classify objects, or independently assign urgency/priority. The Audio Worker alone owns the playback device. If device output fails, report failure; do not indicate that the cue was delivered.
 
 **Age/expiry:** Reject commands already expired at dispatch or playback. Numeric command age and queue-delay limits are TBD.
+
+### Illustrative payload (no measured values)
+
+```json
+{
+  "contract_version": "0.2-draft",
+  "command_id": "EXAMPLE_ONLY_COMMAND_ID",
+  "event_id": null,
+  "issued_timestamp_monotonic_ns": null,
+  "cue_type": "SILENCE",
+  "direction": null,
+  "direction_frame": null,
+  "pattern_or_phrase_id": null,
+  "priority": "P3",
+  "duration_ms": null,
+  "expires_at_monotonic_ns": null,
+  "audio_config_id": null
+}
+```
 
 ## 10. Specialist Stereo Guide structures — mapping, not deletion
 
@@ -323,3 +460,10 @@ Source references:
 - Blueprint ver1.3: §8.2–8.4 (PDF p.21), §3.2–3.3 (PDF pp.5–6), §7.11 (PDF p.20).
 - Technical Report ver2.1: §4.2–4.3 (PDF p.7), §9 (PDF p.14), §10–11 (PDF pp.15–16), Appendix B (PDF p.24).
 - Stereo Guide Rev 2.0: §4.3–4.5 (PDF pp.7–8), §7–10 (PDF pp.10–14), Appendix A–B (PDF pp.18–19).
+
+
+## 13. Ownership and source alignment
+
+Project-plan workstream leads are assigned from 12-Week Execution Plan pp.3–4, 9–10. These names identify who is accountable for the project work package, not the formal requirement owner. AMAN-RTM-001 states that requirement owners are not named in the source documents; therefore the formal owner remains TBD for every contract-related requirement. The canonical field names and source mappings remain proposed under C-05 / OD-19 until reviewed and approved by the project team.
+
+W1-AE-01 / P0.3 / D-02 is owned by AE. Contract implementation and runtime testing are not part of this documentation task; no transport, serialization format, schema compatibility policy or numeric expiry threshold is frozen here.
