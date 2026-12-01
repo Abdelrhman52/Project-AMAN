@@ -1,0 +1,6 @@
+Initial documentation commit: b1991ea529108e1ac64c386a9b0a78dc496502b7
+This revision record is included in the final local commit.
+Resolve the final HEAD with: git rev-parse HEAD
+Branch: main
+Remote: none configured
+Push: not performed
